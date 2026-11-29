@@ -20,7 +20,7 @@ def Microwave(temperature):
         "100",
         "150",
         "200",]
-    for t in temperature:
+    for t in temperature: 
         if t > 200:
             print("Микровалновка перегрелась! Температура выше 200 градусов!")
 def Microwave(mode):

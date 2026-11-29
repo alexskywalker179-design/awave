@@ -9,5 +9,6 @@ print(foods[0].name)
 
 print(my_microwave.model)
 print(my_socket.voltage)
-my_microwave.put_to_microwave(food)
+# TODO: microwave.put_to_microwave
+
 
