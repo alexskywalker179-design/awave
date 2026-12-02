@@ -35,14 +35,18 @@ class Microwave(MicrowaveEntity):
         self.mode = mode
         self.foods = foods
      
-    def put_to_microwave(self, food, capacity_limit):
-        if capacity_limit <= 0:
+    def put_to_microwave(self, food):
+        if len(self.foods) < self.capacity_limit:
             self.foods.append(food)
-            capacity_limit -= 1
             print(f"{food}Еда успешно помещена в микровалновку!")
+            return 1
         else: 
             print(f"Нет свободного места для {food}!")
-        
+            return 0
+
+    def heat(self):
+        for food in self.foods:
+            food.temperature = 200
     #def freeze(self):
     #    for f in self.foods:
     #       if f["temperature"] > 200:

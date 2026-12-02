@@ -204,4 +204,5 @@ def main_loop():
             print("Неизвестная команда!")
 
 
-main_loop()
+if __name__ == "__main__":
+    main_loop()

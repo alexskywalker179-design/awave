@@ -31,16 +31,8 @@ def Microwave(mode):
         "Выпечка",]
 def Microwave(capacity_limit):
     capacity_limit = [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
         "7",
-        "8",
-        "9",
-        "10",]
+    ]
 def voltage(Socket):
     socket = [
         "220V",]
