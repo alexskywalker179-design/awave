@@ -6,7 +6,7 @@ class MicrowaveEntity:
         self.type_of_entity = self.type_of_entity
     
 class Socket(MicrowaveEntity):
-    model = None,
+    model = None
     voltage = 0
     
     def __init__(self, model, voltage):
@@ -14,7 +14,7 @@ class Socket(MicrowaveEntity):
         self.model = model
 
 class Food(MicrowaveEntity):
-    name = None,
+    name = None
     quantity = 0
     temperature = 21
     
@@ -24,10 +24,10 @@ class Food(MicrowaveEntity):
         self.temperature = temperature
 
 class Microwave(MicrowaveEntity):
-    model = None,
-    capacity_limit = 10,
-    mode = None,
-    foods = []    
+    model = None
+    capacity_limit = 10
+    mode = None
+    foods = []
     
     def __init__(self, model, mode, capacity_limit, foods):
         self.model = model
@@ -38,11 +38,10 @@ class Microwave(MicrowaveEntity):
     def put_to_microwave(self, food):
         if len(self.foods) < self.capacity_limit:
             self.foods.append(food)
-            print(f"{food}Еда успешно помещена в микровалновку!")
+            print(f"Блюдо «{food.name}» успешно помещено в микроволновку!")
             return 1
-        else: 
-            print(f"Нет свободного места для {food}!")
-            return 0
+        print(f"Нет свободного места для блюда «{food.name}»!")
+        return 0
 
     def heat(self):
         for food in self.foods:
