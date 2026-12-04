@@ -1,3 +1,5 @@
+import pytest
+
 from entities import Food, Microwave, Socket
 
 
@@ -50,8 +52,4 @@ def test_entity_defaults_are_not_tuples():
 
 
 if __name__ == "__main__":
-    test_put_to_microwave_success()
-    test_put_to_microwave_failure()
-    test_put_to_microwave_rejects_food_when_full()
-    test_heat()
-    test_entity_defaults_are_not_tuples()
+    raise SystemExit(pytest.main(["-v", __file__]))
