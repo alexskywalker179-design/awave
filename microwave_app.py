@@ -113,7 +113,6 @@ def main_loop():
         "Курица",
     ]
 
-    # Режимы приготовления для каждого блюда
     modes = {
         "Суп": ["Подогрев"],
         "Плов": ["Подогрев"],
@@ -136,7 +135,7 @@ def main_loop():
         elif command == "1":
             open_microwave_door()
 
-            # Выбор блюда
+            
             print("\nВыбери блюдо:\n")
 
             for i, item in enumerate(food, 1):
@@ -152,7 +151,6 @@ def main_loop():
 
             selected_food = food[int(choice) - 1]
 
-            # Получаем доступные режимы
             available_modes = modes[selected_food]
 
             print(f"\nВыбрано блюдо: {selected_food}")
@@ -167,7 +165,6 @@ def main_loop():
 
                 selected_mode = available_modes[int(choice) - 1]
 
-                # Создание выбранного продукта
                 selected_food_obj = Food(selected_food, 2, 30)
 
                 my_microwave = Microwave(
