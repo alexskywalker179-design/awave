@@ -92,8 +92,8 @@ def animate_food_transfer(food, placing):
     +-----------------------------+
     |         ДВЕРЦА ОТКРЫТА      |
     |                             |
-    | Снаружи: {outside}
-    | Внутри:  {inside}
+    | Снаружи: {outside}          |
+    | Внутри:  {inside}           |
     +-----------------------------+
         """
         draw_microwave(frame, status)
