@@ -46,10 +46,13 @@ class Microwave(MicrowaveEntity):
     def heat(self):
         for food in self.foods:
             food.temperature = 200
+
     def freeze(self):
-        for f in self.foods:
-           if f["temperature"] > 200:
-               print("Предупреждение о перегреве микровалновки. Ваша температура выше положенных на " + f["temperature"]-200)
-               f["temperature"] = 200
-            
-            
+        for food in self.foods:
+            if food.temperature > 200:
+                excess = food.temperature - 200
+                print(
+                    "Предупреждение о перегреве микроволновки. "
+                    f"Температура превышена на {excess} градусов."
+                )
+                food.temperature = 200

@@ -1,5 +1,39 @@
 import time
-from entities import Socket, Food, Microwave
+from entities import Food, Microwave
+
+
+FOOD_MODES = {
+    "Суп": ["Подогрев"],
+    "Плов": ["Подогрев"],
+    "Пицца": ["Подогрев", "Выпечка"],
+    "Хот-дог": ["Подогрев", "Жарка"],
+    "Шаурма": ["Подогрев", "Жарка"],
+    "Стейк": ["Разморозка", "Жарка"],
+    "Курица": ["Разморозка", "Жарка", "Выпечка"],
+}
+
+
+def get_available_modes(food_name):
+    """Return the cooking modes for a known food, or an empty list."""
+    return FOOD_MODES.get(food_name, [])
+
+
+def select_option(choice, options):
+    """Return the selected option by its one-based menu number."""
+    if not choice.isdigit():
+        return None
+
+    index = int(choice) - 1
+    if 0 <= index < len(options):
+        return options[index]
+    return None
+
+
+def create_food(food_name):
+    """Create the food item used by the cooking simulation."""
+    if food_name not in FOOD_MODES:
+        raise ValueError(f"Неизвестное блюдо: {food_name}")
+    return Food(food_name, 2, 30)
 
 
 def draw_microwave(frame, status):
@@ -100,28 +134,8 @@ def animate_food_transfer(food, placing):
         time.sleep(0.5)
 
 
-def main_loop():
-    my_socket = Socket(model="VGH-30", voltage="220V")
-
-    food = [
-        "Суп",
-        "Плов",
-        "Пицца",
-        "Хот-дог",
-        "Шаурма",
-        "Стейк",
-        "Курица",
-    ]
-
-    modes = {
-        "Суп": ["Подогрев"],
-        "Плов": ["Подогрев"],
-        "Пицца": ["Подогрев", "Выпечка"],
-        "Хот-дог": ["Подогрев", "Жарка"],
-        "Шаурма": ["Подогрев", "Жарка"],
-        "Стейк": ["Разморозка", "Жарка"],
-        "Курица": ["Разморозка", "Жарка", "Выпечка"],
-    }
+def main():
+    food = list(FOOD_MODES)
 
     while True:
         print("\n1. Открыть микроволновку")
@@ -143,15 +157,14 @@ def main_loop():
 
             choice = input("\nТвой выбор: ")
 
-            if not choice.isdigit() or not 1 <= int(choice) <= len(food):
+            selected_food = select_option(choice, food)
+            if selected_food is None:
                 print("\nНеверный выбор!")
                 time.sleep(1)
                 close_microwave_door()
                 continue
 
-            selected_food = food[int(choice) - 1]
-
-            available_modes = modes[selected_food]
+            available_modes = get_available_modes(selected_food)
 
             print(f"\nВыбрано блюдо: {selected_food}")
             print("\nВыбери режим приготовления:\n")
@@ -161,18 +174,16 @@ def main_loop():
 
             choice = input("\nТвой выбор: ")
 
-            if choice.isdigit() and 1 <= int(choice) <= len(available_modes):
-
-                selected_mode = available_modes[int(choice) - 1]
-
-                selected_food_obj = Food(selected_food, 2, 30)
+            selected_mode = select_option(choice, available_modes)
+            if selected_mode is not None:
+                selected_food_obj = create_food(selected_food)
 
                 my_microwave = Microwave(
                     "LG", selected_mode, 7, []
                 )
 
                 animate_food_transfer(selected_food, placing=True)
-                my_microwave.foods.append(selected_food_obj)
+                my_microwave.put_to_microwave(selected_food_obj)
 
                 print(f"\nБлюдо: {selected_food}")
                 print(f"Выбран режим: {selected_mode}")
@@ -186,6 +197,7 @@ def main_loop():
                     print(f"Осталось: {i} сек.")
                     time.sleep(1)
 
+                my_microwave.heat()
                 print("\nПриготовление завершено!")
                 open_microwave_door()
                 animate_food_transfer(selected_food, placing=False)
@@ -202,4 +214,4 @@ def main_loop():
 
 
 if __name__ == "__main__":
-    main_loop()
+    main()
